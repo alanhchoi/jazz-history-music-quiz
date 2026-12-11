@@ -10,15 +10,40 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export default function Home() {
+function parseNumber(value: string | null, fallbackValue: number) {
+  if (value) {
+    try {
+      return Number(JSON.parse(value));
+    } catch {
+      return fallbackValue;
+    }
+  }
+  return fallbackValue;
+}
+
+export async function clientLoader() {
+  const finalQuizCount = localStorage.getItem("finalQuizCount");
+
+  return {
+    finalQuizCount: parseNumber(finalQuizCount, 66),
+  };
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
   const navigate = useNavigate();
-  const [scope, setScope] = useState("exam3");
+  const [scope, setScope] = useState("final");
+  const [quizCount, setQuizCount] = useState(loaderData.finalQuizCount);
 
   const startQuiz: SubmitEventHandler<HTMLFormElement> = (event) => {
     event.preventDefault();
 
     const searchParams = new URLSearchParams();
     searchParams.append("scope", scope);
+    if (scope === "final") {
+      localStorage.setItem("finalQuizCount", JSON.stringify(quizCount));
+      searchParams.append("count", String(quizCount));
+    }
+
     navigate("/quiz?" + searchParams.toString());
   };
 
@@ -73,6 +98,37 @@ export default function Home() {
           >
             Listen in order
           </button>
+          {scope === "final" && (
+            <div className="mt-4 mb-2">
+              <label htmlFor="numberOfQuestions" className="mb-1 text-sm">
+                Number of questions
+              </label>
+              <div className="flex flex-row gap-4">
+                <input
+                  className="flex-1"
+                  type="range"
+                  id="numberOfQuestions"
+                  min="10"
+                  max="66"
+                  list="quizCountOptions"
+                  value={quizCount}
+                  onChange={(event) => {
+                    setQuizCount(Number(event.target.value));
+                  }}
+                />
+                <datalist id="quizCountOptions">
+                  <option value="10" label="10" />
+                  <option value="20" label="20" />
+                  <option value="30" label="30" />
+                  <option value="40" label="40" />
+                  <option value="50" label="50" />
+                  <option value="60" label="60" />
+                  <option value="66" label="66" />
+                </datalist>
+                <div className="text-sm">{quizCount}</div>
+              </div>
+            </div>
+          )}
           <button
             type="submit"
             className="bg-amber-700 hover:bg-amber-800 active:bg-amber-900 dark:bg-amber-900 dark:hover:bg-amber-800 dark:active:bg-amber-700 mt-2 py-3 rounded-lg w-full font-medium text-amber-50 transition-colors cursor-pointer"

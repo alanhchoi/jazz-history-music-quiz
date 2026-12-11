@@ -22,16 +22,25 @@ export default function Quiz() {
   const [searchParams] = useSearchParams();
 
   const scopeParam = searchParams.get("scope") || "final";
+  const countParam = searchParams.get("count");
   const [current, setCurrent] = useState(0);
   const [autoPlay, setAutoPlay] = useState(false);
 
   const [scopeStart, scopeEnd] = getScope(scopeParam);
-  const listLength = scopeEnd - scopeStart + 1;
 
   const shuffledFilteredList = useMemo(() => {
     const filteredList = listeningList.slice(scopeStart - 1, scopeEnd);
-    return shuffle(filteredList);
+    const shuffled = shuffle(filteredList);
+
+    const countNumber = Number(countParam);
+    if (Number.isNaN(countNumber) || countNumber < 10) {
+      return shuffled;
+    }
+
+    return shuffled.slice(0, countNumber);
   }, [scopeStart, scopeEnd]);
+
+  const listLength = shuffledFilteredList.length;
 
   const currentItem = shuffledFilteredList[current];
 
