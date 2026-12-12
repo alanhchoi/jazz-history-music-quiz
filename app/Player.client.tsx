@@ -5,6 +5,7 @@ import clsx from "clsx";
 
 interface PlayerProps {
   tune: {
+    category: string;
     title: string;
     credits: string;
     youtubeId: string;
@@ -13,6 +14,21 @@ interface PlayerProps {
   showAnswerFirst?: boolean;
   autoPlay?: boolean;
 }
+
+const categoryColors = {
+  "Early Jazz - New Orleans": "text-red-600 dark:text-red-300",
+  "Early Jazz - New York City": "text-orange-600 dark:text-orange-300",
+  "Early Jazz - Louis Armstrong": "text-amber-600 dark:text-amber-300",
+  "Early Jazz - Soloists": "text-yellow-600 dark:text-yellow-300",
+  "Swing Era - Big Bands": "text-lime-600 dark:text-lime-300",
+  "Swing Era - Duke Ellington": "text-green-600 dark:text-green-300",
+  "Swing Era - Small Ensembles": "text-emerald-600 dark:text-emerald-300",
+  "Swing Era - Soloists": "text-teal-600 dark:text-teal-300",
+  "Swing to Bop": "text-cyan-600 dark:text-cyan-300",
+  "Bebop - Charlie Parker & Dizzy Gillespie": "text-sky-600 dark:text-sky-300",
+  "Bebop - Pioneers": "text-blue-600 dark:text-blue-300",
+  "Bebop Alternatives": "text-indigo-600 dark:text-indigo-300",
+};
 
 function getRandomIntExclusive(min: number, max: number) {
   min = Math.ceil(min);
@@ -33,7 +49,7 @@ export default function Player({
   const [showAnswer, setShowAnswer] = useState(showAnswerFirst);
   const [isBuffering, setIsBuffering] = useState(false);
   const [playerWidth, setPlayerWidth] = useState(0);
-  const { title, credits, youtubeId } = tune;
+  const { category, title, credits, youtubeId } = tune;
 
   const onPlayerReady: YouTubeProps["onReady"] = (event) => {
     const player = event.target;
@@ -99,7 +115,15 @@ export default function Player({
       <div>
         {showAnswer ? (
           <div className="max-w-72 md:max-w-96 text-pretty">
-            <b>{title}</b>
+            <p
+              className={clsx(
+                "mb-1 font-bold text-xs uppercase tracking-wider",
+                categoryColors[category as keyof typeof categoryColors],
+              )}
+            >
+              {category}
+            </p>
+            <b className="font-medium">{title}</b>
             <p>{credits}</p>
           </div>
         ) : (
