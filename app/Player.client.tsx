@@ -135,7 +135,7 @@ export default function Player({
                   youtubePlayerRef.current?.seekTo(startTime);
                   youtubePlayerRef.current?.playVideo();
                 }}
-                className="flex flex-col justify-center items-center gap-0.5 enabled:hover:bg-black disabled:opacity-25 border dark:enabled:hover:border-white enabled:hover:border-black rounded-full w-24 aspect-square font-medium enabled:hover:text-white text-xs uppercase enabled:cursor-pointer"
+                className="flex flex-col justify-center items-center gap-0.5 disabled:opacity-25 rounded-full w-24 aspect-square font-medium text-xs uppercase enabled:hover:scale-110 transition-transform enabled:cursor-pointer"
                 disabled={!hasPlayed}
               >
                 <ArrowPathIcon className="size-8" />
@@ -152,7 +152,7 @@ export default function Player({
                 }}
                 disabled={isBuffering}
                 className={clsx(
-                  "relative flex flex-col justify-center items-center gap-0.5 enabled:hover:bg-black border dark:border-white dark:enabled:hover:border-white enabled:hover:border-black rounded-full w-24 aspect-square font-medium enabled:hover:text-white text-xs uppercase cursor-pointer",
+                  "relative flex flex-col justify-center items-center gap-0.5 border dark:border-white rounded-full w-24 aspect-square font-medium text-xs uppercase enabled:hover:scale-110 transition-transform cursor-pointer",
                   {
                     "bg-black border-black dark:border-white text-white":
                       isPlaying,
@@ -186,8 +186,9 @@ export default function Player({
               onClick={() => setShowAnswer(true)}
               disabled={!hasPlayed}
               className={clsx(
-                "py-6 rounded-full w-full font-medium uppercase transition-opacity cursor-pointer",
+                "py-6 rounded-full w-full font-medium hover:underline uppercase transition-opacity duration-300 cursor-pointer",
                 { "opacity-0 disabled pointer-events-none": !hasPlayed },
+                { "opacity-80": hasPlayed },
               )}
             >
               Show Answer
