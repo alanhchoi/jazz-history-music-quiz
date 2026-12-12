@@ -57,7 +57,7 @@ export default function Quiz() {
       <header className="flex flex-none items-stretch py-4 md:pe-2 border-neutral-200 dark:border-neutral-700 border-b">
         <Link
           to="/"
-          className="flex flex-none items-center gap-1 hover:bg-neutral-950 dark:hover:bg-neutral-800 py-2 ps-2 pe-3 font-medium hover:text-white text-sm tracking-wide cursor-pointer neutral-800"
+          className="flex flex-none items-center gap-1 hover:bg-neutral-950 dark:hover:bg-neutral-800 py-2 ps-2 pe-3 md:rounded-sm font-medium hover:text-white text-sm tracking-wide cursor-pointer neutral-800"
         >
           <ChevronLeftIcon className="-me-1 size-5" />
           <HomeIcon className="size-5" />
@@ -77,7 +77,7 @@ export default function Quiz() {
           type="button"
           onClick={playPrevious}
           disabled={current === 0}
-          className="hidden md:flex items-center gap-1 dark:enabled:hover:bg-neutral-800 enabled:hover:bg-neutral-950 disabled:opacity-25 py-4 md:py-2 ps-4 md:ps-1 pe-8 md:pe-3 md:font-medium enabled:hover:text-white md:text-sm text-lg enabled:cursor-pointer"
+          className="hidden md:flex items-center gap-1 dark:enabled:hover:bg-neutral-800 enabled:hover:bg-neutral-950 disabled:opacity-25 py-4 md:py-2 ps-4 md:ps-1 pe-8 md:pe-3 md:rounded-sm md:font-medium enabled:hover:text-white md:text-sm text-lg enabled:cursor-pointer"
         >
           <ChevronLeftIcon className="size-5" />
           Previous
@@ -86,7 +86,7 @@ export default function Quiz() {
           type="button"
           onClick={playNext}
           disabled={current === listLength - 1}
-          className="hidden md:flex items-center gap-1 dark:enabled:hover:bg-neutral-800 enabled:hover:bg-neutral-950 disabled:opacity-25 py-4 md:py-2 ps-8 md:ps-3 pe-4 md:pe-1 md:font-medium enabled:hover:text-white md:text-sm text-lg enabled:cursor-pointer"
+          className="hidden md:flex items-center gap-1 dark:enabled:hover:bg-neutral-800 enabled:hover:bg-neutral-950 disabled:opacity-25 py-4 md:py-2 ps-8 md:ps-3 pe-4 md:pe-1 md:rounded-sm md:font-medium enabled:hover:text-white md:text-sm text-lg enabled:cursor-pointer"
         >
           Next
           <ChevronRightIcon className="size-5" />
